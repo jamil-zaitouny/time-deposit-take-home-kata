@@ -1,0 +1,86 @@
+openapi: 3.0.3
+info:
+  title: XA Bank Time Deposit API
+  version: 1.0.0
+  description: REST API for retrieving time deposits with their withdrawals and updating all time deposit balances with monthly interest.
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+tags:
+  - name: TimeDeposits
+    description: Time deposit balance and query operations
+paths:
+  /api/v1/time-deposits:
+    get:
+      tags:
+        - TimeDeposits
+      summary: Retrieve all time deposits
+      description: Returns every time deposit along with its associated withdrawals.
+      operationId: getTimeDeposits
+      responses:
+        '200':
+          description: List of all time deposits
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TimeDepositResponse'
+  /api/v1/time-deposits/update-balances:
+    post:
+      tags:
+        - TimeDeposits
+      summary: Update all time deposit balances
+      description: Calculates and persists monthly interest for all time deposits in the database.
+      operationId: updateTimeDepositBalances
+      responses:
+        '204':
+          description: Time deposit balances updated successfully
+components:
+  schemas:
+    TimeDepositResponse:
+      type: object
+      required:
+        - id
+        - planType
+        - balance
+        - days
+        - withdrawals
+      properties:
+        id:
+          type: integer
+          format: int32
+          example: 1
+        planType:
+          type: string
+          example: basic
+        balance:
+          type: number
+          format: double
+          example: 1234567.0
+        days:
+          type: integer
+          format: int32
+          example: 45
+        withdrawals:
+          type: array
+          items:
+            $ref: '#/components/schemas/WithdrawalResponse'
+    WithdrawalResponse:
+      type: object
+      required:
+        - id
+        - amount
+        - date
+      properties:
+        id:
+          type: integer
+          format: int32
+          example: 1
+        amount:
+          type: number
+          example: 500.00
+        date:
+          type: string
+          format: date
+          example: '2026-01-15'
