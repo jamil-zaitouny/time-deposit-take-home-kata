@@ -1,27 +1,17 @@
 package org.ikigaidigital
 
-import java.math.BigDecimal
-import java.math.RoundingMode
+import org.ikigaidigital.domain.interest.InterestPolicyRegistry
+import org.ikigaidigital.domain.interest.InterestRounder
 
-class TimeDepositCalculator {
+class TimeDepositCalculator @JvmOverloads constructor(
+    private val policyRegistry: InterestPolicyRegistry = InterestPolicyRegistry.default()
+) {
     fun updateBalance(xs: List<TimeDeposit>) {
-        for (i in xs.indices) {
-            var interest = 0.0
-            if (xs[i].days > 30) {
-                if (xs[i].planType == "student") {
-                    if (xs[i].days < 366) {
-                        interest += xs[i].balance * 0.03 / 12
-                    }
-                } else if (xs[i].planType == "premium") {
-                    if (xs[i].days > 45) {
-                        interest += xs[i].balance * 0.05 / 12
-                    }
-                } else if (xs[i].planType == "basic") {
-                    interest += xs[i].balance * 0.01 / 12
-                }
-            }
-            val a2d = BigDecimal(interest).setScale(2, RoundingMode.HALF_UP)
-            xs[i].balance += a2d.toDouble()
-        }
+        xs.forEach(::applyMonthlyInterest)
+    }
+
+    private fun applyMonthlyInterest(deposit: TimeDeposit) {
+        val rawInterest = policyRegistry.calculateMonthlyInterest(deposit)
+        deposit.balance += InterestRounder.roundToCents(rawInterest)
     }
 }
