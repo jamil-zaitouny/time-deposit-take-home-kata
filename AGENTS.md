@@ -21,4 +21,10 @@ Lightweight Spec-Driven Development (SDD) harness inspired by Matt Pocock: lock 
 
 ## Learned Guardrails
 
-- Record recurring agent traps and environment guardrails here as they are discovered.
+- **Toolchain**: Use `./mvnw` inside `kotlin/`, `jvmTarget = 21`, and ArchUnit `1.5.1+` for JDK 25/26 compatibility.
+- **PostgreSQL casing**: Double-quote camelCase identifiers (`"timeDeposits"`, `"planType"`, `"timeDepositId"`) in Flyway SQL and JDBC queries.
+- **Clean test DB**: Keep sample seed data in `classpath:db/seed` and disable it in the `test` profile.
+- **Rounding parity**: Lock IEEE-754 midpoint cases (`basic` `102.00` → `102.09`, `126.00` → `126.10`) pre-refactor and preserve `BigDecimal(double)` in `InterestRounder`.
+- **Bean wiring**: Keep read/write use-case services separate and avoid registering duplicate beans for the same inbound port interface.
+- **Colima + Testcontainers**: Set `TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock` on macOS Colima.
+- **Atomic staging**: Always inspect `git diff --cached --stat` before committing so IDE background edits never leak in.

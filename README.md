@@ -74,3 +74,11 @@ A junior developer implemented domain logic for a time deposit system but did no
 - Include `AI_USAGE.md`: what tools and setup you used and why (including custom rules or agent configuration); the brief you gave your agent, pasted as written; 3 to 5 key prompts; at least two agent corrections, how you caught each, and what you changed so it doesn't recur; and how you proved `updateBalance` behaves the same.
 - Optional: in `AI_USAGE.md`, you may add an approximate cost of this take-home (subscription or API spend, tokens if known), and the model or combination of models you'd recommend for this kind of task and why. This is optional. Leaving it out won't count against you.
 - Include tests that show your refactor did not change the existing calculator's results. Assert literal expected values; do not re-implement the calculation in the test code.
+
+---
+
+### Kotlin Solution & Submission Docs
+- **Run & Swagger Instructions**: [kotlin/README.md](./kotlin/README.md)
+- **Assumptions & Production Considerations**: [ASSUMPTIONS.md](./ASSUMPTIONS.md)
+- **AI Harness & Usage Log**: [AI_USAGE.md](./AI_USAGE.md)
+- **AI Agent Harness & SDD Specs**: [AGENTS.md](./AGENTS.md), [sdd/spec.md](./sdd/spec.md), [sdd/slices.md](./sdd/slices.md)
